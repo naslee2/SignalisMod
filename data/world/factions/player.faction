@@ -68,7 +68,6 @@
             "graphics/portraits/eusan_nation_female_128_14.png",
             "graphics/portraits/eusan_nation_female_128_15.png"
         ],
-
         "standard_male":[
             "graphics/portraits/alts/eusan_nation_male_128_14_glitched.png",
             "graphics/portraits/characters/eusan_nation_aldr_128.png",
@@ -115,6 +114,5 @@
             "graphics/portraits/eusan_nation_female_128_14.png",
             "graphics/portraits/eusan_nation_female_128_15.png"
         ]
-
     }
 }
