@@ -11,9 +11,6 @@ public class Eusan_Nation_HostileActivityFactor extends BaseHostileActivityFacto
 
     public final String eusanNationIncursionDefeated= "$eusanNationIncursionDefeated";
 
-
-
-
     public Eusan_Nation_HostileActivityFactor(HostileActivityEventIntel intel) {
         super(intel);
         Global.getSector().getListenerManager().addListener(this);
@@ -31,4 +28,5 @@ public class Eusan_Nation_HostileActivityFactor extends BaseHostileActivityFacto
         }
         return super.getProgress(intel);
     }
+
 }

@@ -6,7 +6,6 @@ import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
-import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.impl.campaign.ids.Personalities;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.ui.Alignment;
@@ -64,16 +63,17 @@ public class eusan_nation_bioresonance extends BaseHullMod {
             return;
         }
 
-        if (Global.getCurrentState() != GameState.COMBAT || !engine.isEntityInPlay(ship) || !ship.isAlive() || ship.isHulk()) {
+        if (!ship.isAlive() || ship.isHulk()) { //!engine.isEntityInPlay(ship)
             return;
         }
 
-        // Apply the buffs
+        if (Global.getCurrentState() != GameState.COMBAT) {
+            return;
+        }
 
         // Aura thing
         MagicRender.objectspace(
                 Global.getSettings().getSprite("fx", "eusan_nation_bioresonance_aura"),
-                //Global.getSettings().getSprite("fx", "bbplus_sigma_field_ring"),
                 this.ship, new Vector2f(), new Vector2f(),
                 new Vector2f(MAX_LINKED_RANGE, MAX_LINKED_RANGE),
                 new Vector2f(0, 0),
@@ -90,7 +90,7 @@ public class eusan_nation_bioresonance extends BaseHullMod {
 
         if (!nearby.isEmpty()) {
             for (final ShipAPI affected : nearby) {
-                // Apply it
+                // Apply the buffs
                 if (!previous.contains(affected) && !affected.isFighter()) {
                     this.applyBioresonanceBuffEffect(
                             affected,
@@ -98,10 +98,13 @@ public class eusan_nation_bioresonance extends BaseHullMod {
                             amount,
                             visible
                     );
+
                     this.buffed.add(affected);
                 }
+
                 if (previous.contains(affected)) {
                     previous.remove(affected);
+
                     this.applyBioresonanceBuffEffect(
                             affected,
                             this.ship,
@@ -124,21 +127,13 @@ public class eusan_nation_bioresonance extends BaseHullMod {
             }
         }
         else if (!this.buffed.isEmpty()) {
-            // Unapplies the buff
+            // Unapplies the buffs
             for (final ShipAPI affected : this.buffed) {
                 this.unapplyBioresonanceBuffEffect(affected);
             }
+
             this.buffed.clear();
         }
-
-    }
-
-    @Override
-    public String getDescriptionParam(final int index, final HullSize hullSize) {
-        if (index == 0) {
-            return "Test";
-        }
-        return null;
     }
 
     @Override
@@ -150,11 +145,14 @@ public class eusan_nation_bioresonance extends BaseHullMod {
 
         tooltip.addSectionHeading("Technical System Details", Alignment.MID, pad10);
         final TooltipMakerAPI text = tooltip.beginImageWithText("graphics/icons/tactical/cr_tactical3.png", 40f);
-        text.addPara("Bio-Resonance", 0f, Global.getSettings().getColor("tooltipTitleAndLightHighlightColor"), "Neuro Resonance");
-        text.addPara("A Bio-Resonator system that activates during combat, it provides varying buffs to nearby friendly units within 3000su, the type of buff depends on the ship's captain personality.",
-                0f, Misc.getHighlightColor(),
-                new String[] {"3000su",
-                        "personality"});
+        text.addPara("Bio-Resonance", 0f, Global.getSettings().getColor("tooltipTitleAndLightHighlightColor"), "Bio-Resonance");
+        text.addPara("A Bio-Resonator system that activates during combat, it provides varying buffs to nearby friendly units within 3000su, " +
+                        "the type of buff depends on the ship's captain personality.",
+                0f,
+                Misc.getHighlightColor(),
+                "3000su",
+                "personality"
+        );
         tooltip.addImageWithText(pad10);
 
         //Details section
@@ -182,34 +180,8 @@ public class eusan_nation_bioresonance extends BaseHullMod {
 
     // Buff handler
     private void applyBioresonanceBuffEffect(final ShipAPI ship, final ShipAPI source, final float level, final boolean visible) {
-        float angle = level * -3f;
-        // Create smooth pulsing effect
-        float time = Global.getCombatEngine().getTotalElapsedTime(false);
-        float pulse = 1f + 0.1f * (float) Math.sin(time * 2f); // size pulse
-        float alphaMult = 0.4f + 0.6f * (float) Math.sin(time * 2f);
-        if (alphaMult < 0f) alphaMult = -alphaMult; // keep positive fade
-        int baseAlpha = (int) (15 * alphaMult);
-        Color auraColor = new Color(105, 220, 255, baseAlpha);
-
-//        MagicRender.objectspace(
-//                Global.getSettings().getSprite("fx", "placeholder"),
-//                ship, new Vector2f(), new Vector2f(),
-//                new Vector2f(400f * pulse, 400f * pulse),
-//                new Vector2f(-100f * pulse, -100f * pulse),
-//                angle,
-//                0f, // jitter fuck
-//                false,
-//                auraColor,
-//                true,
-//                0.1f,
-//                0.0f,
-//                0.1f,
-//                true
-//        );
-
         // Check if the allied ship has existing captain
         if (ship.getCaptain() != null && !ship.getCaptain().isDefault()) {
-
             String personality = Misc.lcFirst(ship.getCaptain().getPersonalityAPI().getId());
 
             if (personality != null) {

@@ -209,7 +209,7 @@ She flips a page in the documentation to an infographic of sorts, parts hastily 
 ""AEON is reluctant to hand it over, so an agent was sent to acquire it. We need someone to retrieve the data from him.""","officeryeongNeuralRepBriefing2:""And how would I go about that?""",
 OFFICER_YEONG_NEURALREPOSITORY_BRIEFING3,DialogOptionSelected,$option == officeryeongNeuralRepBriefing2,"SetTextHighlights ""Vineta"" ""Heimat""
 ShowPersonVisual","""Send him a coded message upon arriving at Vineta. Once you set up initial communications, meet with him directly and retrieve the data from him. Fly back to Heimat."" She swipes at a strange Tri-Pad adjacent bootleg, sending your fleet the codes and other information.","officeryeongNeuralRepBriefing3:""And my payment?""",
-OFFICER_YEONG_NEURALREPOSITORY_BRIEFING4,DialogOptionSelected,$option == officeryeongNeuralRepBriefing3,SetTextHighlights,"""You get paid the standard rate according to regulations."" Ariane dryly responds.
+OFFICER_YEONG_NEURALREPOSITORY_BRIEFING4,DialogOptionSelected,$option == officeryeongNeuralRepBriefing3,,"""You get paid the standard rate according to regulations."" Ariane dryly responds.
 
 She hands you an envelope before you leave. ""A paper copy of the code phrase. All the less sensitive information has been uploaded to your fleet.""","officeryeongNeuralRepBriefing4:""Got it."" 
 ",
@@ -221,6 +221,7 @@ or
 OFFICER_YEONG_NEURALREPOSITORY_BRIEFING_ACCEPT_OPTION,PopulateNeuralRepoMissionStartOptions,,,,"officeryeongNeuralRepAccept:""I accept the mission.""",
 OFFICER_YEONG_NEURALREPOSITORY_BRIEFING_ACCEPTED,DialogOptionSelected,$option == officeryeongNeuralRepAccept,"$global.officeryeong_neuralrepositorystart = true
 BeginMission eusan_nation_neuralRepoQuest
+eusan_nation_campaignMissionCMD ArianeMessageNeuroRepo
 FireAll PopulateOptions","""Good. Now the fun begins. For accepting this mission you hereby agree to finish the mission and prioritize its completion for the good of the Nation. Do not come back if you have not finished it.""",,todo: add eusan_nation_neuroRepo_rulecmd sendArianeMessage
 #END REPO_BRIEFING,,,,,,
 ,,,,,,

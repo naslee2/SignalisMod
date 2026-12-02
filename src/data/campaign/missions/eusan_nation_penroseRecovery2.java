@@ -117,7 +117,22 @@ public class eusan_nation_penroseRecovery2 extends HubMissionWithSearch implemen
         target_fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORED_BY_OTHER_FLEETS, "$eusan_nation");
         target_fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, "$eusan_nation");
         target_fleet.getMemoryWithoutUpdate().set("$eusan_nation_hostilefleet_memkey", true);
-        target_fleet.getAI().addAssignment(FleetAssignment.PATROL_SYSTEM, target_starsystem.getCenter(), 3650f, null);
+
+        // Your original fleet assignment goes here.
+        // Why did you used .getAI() here??? But ok. - Mayu
+        //target_fleet.getAI().addAssignment(FleetAssignment.PATROL_SYSTEM, target_starsystem.getCenter(), 3650f, null);
+
+        /// Should be like this so that, the scripted hostile fleet won't wander aimlessly. - Mayu
+        target_fleet.addAssignment(
+                FleetAssignment.PATROL_SYSTEM,
+                target_starsystem.getCenter(),
+                999999f,
+                "patrolling the system"
+        );
+        // I'll prepare these lines just in case future testing resulted to failure.
+        // target_fleet.addScript("");
+        // target_fleet.addEventListener(new EusanNationPenroseRecovery2HostileFleetListener("$eusan_nation_penrose_recovery2_hostile_fleet_alive"));
+        ///
 
         target_fleet.addEventListener(this);
         target_starsystem.addEntity(target_fleet);
@@ -238,4 +253,11 @@ public class eusan_nation_penroseRecovery2 extends HubMissionWithSearch implemen
             getPerson().getMemoryWithoutUpdate().set("$eusan_nation_penroseRecovery2_killFleet", true);
         }
     }
+
+    // Optional but you can change the mission intel title text color. Uncomment this if you must. - Mayu
+//    @Override
+//    public Color getTitleColor(ListInfoMode mode) {
+//        return Global.getSector().getFaction("eusan_nation").getColor();
+//    }
+
 }

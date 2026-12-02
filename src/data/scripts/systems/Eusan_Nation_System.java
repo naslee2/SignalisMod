@@ -113,7 +113,8 @@ public class Eusan_Nation_System {
         vineta_market.addIndustry(Industries.PATROLHQ);
         vineta_market.addIndustry("eusan_nation_station2");
         vineta_market.addIndustry("eusan_nation_defense_coordination_center");
-        vineta_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        //vineta_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        vineta_market.addSubmarket("eusan_nation_open_market");
         vineta_market.addSubmarket(Submarkets.SUBMARKET_BLACK);
         vineta_market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
         vineta_market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
@@ -176,7 +177,8 @@ public class Eusan_Nation_System {
         kitezh_market.addIndustry(Industries.PATROLHQ);
         kitezh_market.addIndustry(Industries.GROUNDDEFENSES);
         kitezh_market.addIndustry("eusan_nation_station2");
-        kitezh_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        //kitezh_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        kitezh_market.addSubmarket("eusan_nation_open_market");
         kitezh_market.addSubmarket(Submarkets.SUBMARKET_BLACK);
         kitezh_market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
         kitezh_market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
@@ -232,7 +234,8 @@ public class Eusan_Nation_System {
         rotfront_market.addIndustry("eusan_nation_station2");
         rotfront_market.addIndustry("eusan_nation_Rotfront_Array");
         rotfront_market.addIndustry("eusan_nation_VEB_rotfront_hydroponik");
-        rotfront_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        //rotfront_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        rotfront_market.addSubmarket("eusan_nation_open_market");
         rotfront_market.addSubmarket(Submarkets.SUBMARKET_BLACK);
         rotfront_market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
         rotfront_market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
@@ -280,7 +283,8 @@ public class Eusan_Nation_System {
         heimat_market.getIndustry(Industries.POPULATION).setImproved(true);
         heimat_market.addIndustry("eusan_nation_aeonHQ");
         heimat_market.addIndustry("eusan_nation_station3");
-        heimat_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        //heimat_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        heimat_market.addSubmarket("eusan_nation_open_market");
         heimat_market.addSubmarket(Submarkets.SUBMARKET_BLACK);
         heimat_market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
         heimat_market.addSubmarket(Submarkets.GENERIC_MILITARY);
@@ -320,7 +324,8 @@ public class Eusan_Nation_System {
         leng_market.addIndustry(Industries.PATROLHQ);
         leng_market.addIndustry(Industries.ORBITALSTATION);
         leng_market.addIndustry("eusan_nation_aeon_facility");
-        leng_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        //leng_market.addSubmarket(Submarkets.SUBMARKET_OPEN);
+        leng_market.addSubmarket("eusan_nation_open_market");
         leng_market.addSubmarket(Submarkets.SUBMARKET_BLACK);
         leng_market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
         leng_market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
@@ -342,7 +347,5 @@ public class Eusan_Nation_System {
         editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius * 0.5f, 0, 360f);
         editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius, 0, 360f, 0.25f);
     }
-
-
 
 }

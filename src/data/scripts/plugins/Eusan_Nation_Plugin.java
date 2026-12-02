@@ -11,6 +11,7 @@ import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.impl.campaign.shared.SharedData;
 import com.fs.starfarer.api.ui.Fonts;
+import data.campaign.econ.impl.eusan_nation_SpecialItemEffectsRepo;
 import data.scripts.ai.projectiles.eusan_nation_MifengAI;
 import data.scripts.systems.Eusan_Nation_System;
 import data.campaign.fleets.Eusan_Nation_PersonalFleetFalke;
@@ -59,6 +60,7 @@ public class Eusan_Nation_Plugin extends BaseModPlugin {
         switch (missile.getProjectileSpecId()) {
             case MIFENG_MISILE_ID:
                 return new PluginPick<>(new eusan_nation_MifengAI(missile, launchingShip), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+            /// Can add more entry later if there's another missile with intricate mechanics - Mayu
             default:
                 return null;
         }
@@ -85,6 +87,10 @@ public class Eusan_Nation_Plugin extends BaseModPlugin {
         super.onGameLoad(newGame);
         new KeyGenerator().hometeKeyGenerator();
         //Global.getSector().addTransientScript(new Eusan_Nation_TimeCheckScript());
+
+        /// This is for the Eusan's colony item repo. - Mayu
+        /// Currently, things are placeholders. I set it up so you can edit it yourself with ease in the future.
+        eusan_nation_SpecialItemEffectsRepo.addItemEffectsToVanillaRepo();
     }
 
 }

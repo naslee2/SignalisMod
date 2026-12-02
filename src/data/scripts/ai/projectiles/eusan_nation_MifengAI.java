@@ -282,7 +282,7 @@ public class eusan_nation_MifengAI implements MissileAIPlugin, GuidedMissileAI {
         boolean anyPDTarget = false;
 
         // Okay let's try this...
-        // Pass 1: enemy missiles and fighters
+        // Pass 1, enemy missiles and fighters, it should prioritize them first
         for (MissileAPI m : engine.getMissiles()) {
             if (!isValidTarget(m, source)) {
                 continue;
@@ -325,7 +325,7 @@ public class eusan_nation_MifengAI implements MissileAIPlugin, GuidedMissileAI {
             return best;
         }
 
-        // Pass 2: nothing to shoot down, so fall back to the closest enemy ship!
+        // Pass 2, if there's nothing to shoot down, so fall back to the closest enemy ship!
         float bestDist = Float.MAX_VALUE;
 
         for (ShipAPI s : engine.getShips()) {
@@ -395,7 +395,7 @@ public class eusan_nation_MifengAI implements MissileAIPlugin, GuidedMissileAI {
         return score;
     }
 
-
+    // Unused I'll comment this later once everything is done or there's nothing to change.
     private int countAssignedMissiles(CombatEntityAPI candidate) {
         int count = 0;
 
