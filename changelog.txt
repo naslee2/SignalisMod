@@ -13,6 +13,12 @@ v0.1.5a
 - Gave Mifeng SRM Launcher its own AI.
 - Added new on-fire visuals for Mifeng SRM Launcher.
 - Added new on-hit effect for Mifeng SRM Launcher.
+- Optimized the Mifeng SRM Launcher script, added custom explosion effects, and resolved the CTD bug.
+- Replaced standard Eusan Nation open markets with a custom market implementation restricted to Eusan Nation ships.
+- Refactored eusan_nation_penrose_Recovery2.java scripted hostile fleet spawning and AI assignment logic to prevent the fleet from wandering off-course.
+- Implemented a modular ruleCMD handler for campaign and character interactions.
+- New campaign intel handler.
+- Configured backend framework and functional effects for Eusan Nation colony items
 
 v0.1.4g
 - Fixing Issues with rules.csv regarding entry to 512 mission with more clear instructions and flags.
