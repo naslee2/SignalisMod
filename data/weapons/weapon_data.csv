@@ -14,7 +14,7 @@ Rogatina Type 76,eusan_nation_rogatina,2,,2250,800,,120,50,40,10,14,,,,HIGH_EXPL
 Tulip Type 78,eusan_nation_tulip,1,,2600,700,,60,,10,12,10,,,,KINETIC,40,,0,0.24,1,,0,8,2,4,,800,,,30,,,,"kinetic12, eusan_nation_standard_package",,Eusan Tech,,Anti Shield,,,,,,,,,,4.125
 Galdae Rocket Launcher,eusan_nation_galdae_medium,2,,2000,1200,,500,,5,20,10,40,,,HIGH_EXPLOSIVE,0,,0,8,4,0.2,0,0,0,0,,450,50,3.75,120,,,"STRIKE, CONSERVE_2","rocket10, strike0, eusan_nation_standard_package",,Eusan Tech,,Anti Armor,Fast,None,,,,,,,,11
 #Galdae Rocket Side Launcher,eusan_nation_galdae_side,2,,2000,1200,,400,,5,20,8,40,,,KINETIC,0,,0,6,2,0.2,0,0,0,0,,450,50,3.75,120,,,"STRIKE, CONSERVE_2,  DO_NOT_AIM","rocket9, strike0, eusan_nation_standard_package",,Eusan Tech,,Anti Armor,Fast,None,,,Hardpoint fires the rocket sideway facing the front of the ship.,,,,,11
-Jangchang ALRM launcher,eusan_nation_jangchang,1,,1900,4000,,400,,25,10,9,40,0.1,,ENERGY,0,,0,12,2,0.4,0,0,0,0,,120,30,30,400,,,"DO_NOT_AIM, CONSERVE_1","utility13, missile7, eusan_nation_standard_package",,Eusan Tech,,Long Range Support,Very Slow,Very Poor,,,Fires resiliant armored missiles.,,,,,12.5
+Jangchang ALRM launcher,eusan_nation_jangchang,1,,1900,4000,,400,,25,10,9,40,0.1,,ENERGY,0,,0,12,2,0.4,0,0,0,0,,120,30,30,400,,,"DO_NOT_AIM, CONSERVE_1","utility13, missile7, eusan_nation_standard_package",,Eusan Tech,,Long Range Support,Very Slow,Very Poor,,,Fires resilient armored missiles.,,,,,12.5
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #LARGE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Lightning Bolt Pattern 169,eusan_nation_lbhvel,3,,2250,1000,,800,500,40,10,22,,,,KINETIC,600,,0,3,1,,,,,,,1000,,,300,,,,"kinetic16, LR, eusan_nation_advanced_package",,Eusan Tech,,Anti Shield,,,,,,,,,,5.5
