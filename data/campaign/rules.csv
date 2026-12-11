@@ -2293,31 +2293,32 @@ IMPERIAL_CIGS_ENCOUNTER_START,PopulateOptions,"$menuState == main
 $market.id == ""kitezh_market""
 $tradeMode != NONE
 $player.hasDoneImpCigsEncounter == false
-$global.daysSinceStart > 10
-","SetOptionColor imperialCigsEcounterStart highlight",,"imperialCigsEcounterStart:Check out the commotion at the cargo docks.",
-IMPERIAL_CIGS_ENCOUNTER1,DialogOptionSelected,"$option == imperialCigsEcounterStart","BeginConversation POST:portmaster","At the cargo docks, a group of people are clustered around a series of cargo containers. It seems like there is a heated argument over something. 
-
-As you get closer, you can see the $post with a few Replikas and dockyard workers arguing over the contents of a certain cargo container. The $post throws their hands up in frustration and $heOrShe begins to turn around, shaking their head. Then $heOrShe spots you and they beckon you to come over. 
+$global.daysSinceStart > 20
+RollProbability 0.4","SetOptionColor imperialCigsEcounterStart highlight",,"imperialCigsEcounterStart:Check out the commotion at the cargo docks.",
+IMPERIAL_CIGS_ENCOUNTER0,DialogOptionSelected,"$option == imperialCigsEcounterStart","BeginConversation POST:portmaster","At the cargo docks, a group of people are clustered around a series of cargo containers. It seems like there is a heated argument over something. ","imperialCigsEcounter0:Move closer...",
+IMPERIAL_CIGS_ENCOUNTER1,DialogOptionSelected,"$option == imperialCigsEcounter0","BeginConversation POST:portmaster","As you get closer, you can see the $PersonPost with a few Replikas and dockyard workers arguing over the contents of a certain cargo container. The $PersonPost throws their hands up in frustration and $HeOrShe begins to turn around, shaking their head. Then $HeOrShe spots you and they beckon you to come over. 
 
 ""Oh you. A spacer from outside the Nation. Maybe you can help me deal with this issue.""","imperialCigsEcounter1:""Help?""",
 IMPERIAL_CIGS_ENCOUNTER2,DialogOptionSelected,"$option == imperialCigsEcounter1",,"""We have a cargo container full of materials that these Replikas have marked illegal to sell by citizens of the Nation. However, due to the wierd nature of the current rules, there isn't anything that prevents non-citizens of the Nation from scooping them up and selling them on the general market.""
 
-The $post balls $hisOrHer fists then opens it again. Clearly frustrated. 
+The $PersonPost balls $HisOrHer fists then opens it again. Clearly frustrated. 
 
 ""Its 1000 standard units of cigarettes. However the illegal nature is that they have the Imperial era label. They found a warehouse full of these cigarettes, well stored and sealed. So far, most of the inventory has been shipped off the planet to private buyers.""","imperialCigsEcounter2:Continue",
 IMPERIAL_CIGS_ENCOUNTER3,DialogOptionSelected,"$option == imperialCigsEcounter2",,"""Which leaves us to this particular container. The paperwork got messed up and the Replika's from the Protektors office are being unusually strict. Unless new paperwork comes in or someone who isn't a citizen, its going to sit here collecting dust or get trashed.""
 
-$post sighs and throws their hands up.
+$PersonPost sighs and throws their hands up.
 
 ""So you want this pile of cigarettes?""","imperialCigsEcounter3a:""Let me think about it...""
 imperialCigsEcounter3b:""Why not...let me get the stack.""",
 IMPERIAL_CIGS_ENCOUNTER4a,DialogOptionSelected,"$option == imperialCigsEcounter3a",,"You answer that you will think about it. Taking such a huge number of cigarettes is not a trivial thing.
 
-""Sure...take your time and let me deal with the Repilkas sure..."" $heOrShe responds sarcastically.","imperialCigsEcounter4:End conversation",
+""Sure...take your time and let me deal with the Repilkas sure..."" $HeOrShe responds sarcastically.","imperialCigsEcounter4:End conversation",
 IMPERIAL_CIGS_ENCOUNTER4b,DialogOptionSelected,"$option == imperialCigsEcounter3b","$player.hasDoneImpCigsEncounter = true
 AddRemoveCommodity eusan_nation_nationsmokes 1000 true
 PlaySound ui_intel_something_posted
-FireAll PopulateImperialCigEncounter","""Test4b""",,
+FireAll PopulateImperialCigEncounter","You agree to take the cigarettes off their hands. You could stand to make some money. Selling these would give you some extra credits on the side. When you gave your verbal agreement, the $PersonPost nodded $HisOrHer head. They motioned a few dock workers and began to package up the cigarette pallets up for delivery to your ship. 
+
+""Thank you for helping me out. The cargo will be dropped off at your ship's docking area. I will take it from here."" ",,
 IMPERIAL_CIGS_ENCOUNTER_ESCAPE_RETURN,DialogOptionSelected,"$option == imperialCigsEcounterEnd","ShowDefaultVisual
 EndConversation
 FireAll PopulateOptions",,,
